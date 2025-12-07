@@ -25,36 +25,15 @@ Frontend (web & mobile) sends requests to the API, the backend handles the logic
 
 ![API overview](./assets/api-overview.png)
 
-### Authentication
-
-OAuth 2.0 is used for authentication.
-Obtain a token by registering or logging in, then include it in each request:
-
-Authorization: Bearer <token>
-
-### Register
-
-**POST /oauth/register**
-
-Register a new user via OAuth.
-
-#### Request
-
-#### Response
-
-### Login
-
-**POST /oauth/login**
-
-Authenticate a user and receive an access token.
-
-#### Request
-
-#### Response
-
 ### Users
 
-#### POST /users/
+This resource manages users in the system, including creating, reading, updating, and deleting user information.
+
+#### POST /api/v1/users
+
+Creates a new user in the system.
+
+#### Request
 
 ```
 {
@@ -62,104 +41,134 @@ Authenticate a user and receive an access token.
     "email": "anna@example.com",
     "password": "xxxx"
 }
+
 ```
 
 #### Response
 
 ```
-{
-    "id": 40,
-    "username": "Anna Svensson",
-    "email": "anna@example.com",
-}
-
+[
+    {
+        "id": 40,
+        "username": "Anna Svensson",
+        "email": "anna@example.com"
+    }
+]
 ```
 
-#### GET /users/
+#### GET /api/v1/users
+
+Admin only – Get all users in the database.
 
 #### Response
 
 ```
-{
-    "id": 40,
-    "username": "Anna Svensson",
-    "email": "anna@example.com",
-},
-{
-    "id": 41,
-    "username": "Anders Ericsson",
-    "email": "Anders@example.com",
-}
+[
+    {
+        "id": 40,
+        "username": "Anna Svensson",
+        "email": "anna@example.com"
+    },
+    {
+        "id": 41,
+        "username": "Anders Ericsson",
+        "email": "anders@example.com"
+    }
+]
+
 ```
 
-#### GET /users/{id}
+#### GET /api/v1/users/{id}
+
+Get a user by ID.
 
 Example:
 
-GET users/40
+GET /api/v1/users/40
 
 #### Response
 
 ```
-{
-    "id": 40,
-    "username": "Anna Svensson",
-    "email": "anna@example.com",
-}
+[
+    {
+        "id": 40,
+        "username": "Anna Svensson",
+        "email": "anna@example.com"
+    }
+]
 ```
 
-#### PUT /users/{id}
+#### PUT /api/v1/users/{id}
+
+Updates all information of a user by ID.
 
 Example:
 
-PUT users/40
+PUT /api/v1/users/40
+
+#### Request
+
+```
+
+{
+    "username": "Anna Holm",
+    "password": "XXXX",
+    "email": "anna.H@example.com"
+}
+
+
+```
+
+#### Response
+
+```
+[
+    {
+        "id": 40,
+        "username": "Anna Holm",
+        "email": "anna.H@example.com"
+    }
+]
+```
+
+#### PATCH /api/v1/users/{id}
+
+Updates part of a user’s information by ID.
+
+Example:
+
+PATCH /api/v1/users/40
+
+#### Request
 
 ```
 {
     "username": "Anna Holm",
-    "password": "XXXX"
-    "email": "anna.H@example.com",
+    "password": "XXX000",
+    "email": "anna.Holm@example.com"
 }
+
 ```
 
 #### Response
 
 ```
-{
-    "id": 40,
-    "username": "Anna Holm",
-    "email": "anna.H@example.com",
-}
+[
+    {
+        "id": 40,
+        "username": "Anna Holm",
+        "email": "anna.Holm@example.com"
+    }
+]
 ```
 
-#### PATCH /users/{id}
+#### DELETE /api/v1/users/{id}
+
+Deletes a user by ID.
 
 Example:
 
-PATCH users/40
-
-```
-{
-    "username": "Anna Holm",
-    "password": "XXX000"
-    "email": "anna.Holm@example.com",
-}
-```
-
-#### Response
-
-```
-{
-    "id": 40,
-    "username": "Anna Holm",
-    "email": "anna.Holm@example.com",
-}
-```
-
-#### DELETE /users/{id}
-
-Example:
-DELETE users/40
+DELETE /api/v1/users/40
 
 #### Response
 
@@ -167,92 +176,150 @@ DELETE users/40
 status 204 No Content
 ```
 
-### Get all cities
+### Cities
 
-#### GET /cities
+This resource manages cities in the system, including creating, reading, updating, and deleting city information.
+
+#### POST /api/v1/cities
+
+Admin only – Creates a new city.
+
+#### Request
+
+```
+{
+    "name": "Uppsala"
+}
+```
 
 #### Response
 
 ```
 [
-    { "id": 1, "name": "Stockholm" },
-    { "id": 2, "name": "Gothenburg" },
-    { "id": 3, "name": "Malmö" }
+    {
+        "id": 4,
+        "name": "Uppsala",
+        "latitude": "59.858613",
+        "longitude": "17.638744"
+    }
 ]
 ```
 
-### Get a specific city
+#### GET /api/v1/cities
 
-#### GET /cities/{id}
-
-#### Response
-
-```
-{ "id": 1, "name": "Stockholm", "stations": 5, "bikes": 240 }
-```
-
-### Add a new city
-
-#### POST /cities
-
-**Admin only**
-
-#### Request
-
-```
-{ "name": "Uppsala" }
-```
-
-#### Response
-
-```
-{ "message": "City added", "id": 3 }
-```
-
-### Get all stations
-
-#### GET /stations
+Get a list of all cities.
 
 #### Response
 
 ```
 [
-    { "id": 1, "cityId": 1, "name": "Central Station", "capacity": 20 },
-    { "id": 2, "cityId": 1, "name": "Old Town", "capacity": 15 }
+    {
+        "id": 1,
+        "name": "Bankeryd",
+        "latitude": "57.860210",
+        "longitude": "14.124000"
+    },
+    {
+        "id": 2,
+        "name": "Habo",
+        "latitude": "57.906700",
+        "longitude": "14.076740"
+    },
+    {
+        "id": 3,
+        "name": "Jönköping",
+        "latitude": "57.781400",
+        "longitude": "14.156200"
+    }
 ]
+
 ```
 
-### Get a specific station
+#### GET /api/v1/cities/{id}
 
-#### GET /stations/{id}
+Get a specific city by ID.
+
+Example:
+
+GET /api/v1/cities/1
 
 #### Response
 
 ```
-{ "id": 1, "cityId": 1, "name": "Central Station", "bikes": 10 }
+[
+    {
+        "id": 1,
+        "name": "Bankeryd",
+        "latitude": "57.863142",
+        "longitude": "14.127853"
+    }
+]
 ```
 
-### Add a new station
+#### PUT /api/v1/cities/{id}
 
-#### POST /stations
+Admin only – Update a specific city by ID.
 
-**Admin only**
+Example:
+
+PUT /api/v1/cities/4
 
 #### Request
 
 ```
-{ "cityId": 1, "name": "Södermalm", "capacity": 25 }
+{
+    "name": "Uppsala City",
+    "latitude": "59.858613",
+    "longitude": "17.638744"
+}
+
 ```
 
 #### Response
 
 ```
-{ "message": "Station added", "id": 3 }
+[
+    {
+        "id": 4,
+        "name": "Uppsala City",
+        "latitude": "59.858613",
+        "longitude": "17.638744"
+    }
+]
 ```
+
+#### DELETE /api/v1/cities/{id}
+
+Admin only – Deletes a city by ID.
+
+Example:
+
+DELETE /api/v1/cities/4
+
+#### Response
+
+```
+status 204 No Content
+```
+
+## Till teamet:
+
+### Kommer att justeras härifrån och ner under själva programmeringen ⚠️ Pågående arbete!
+
+Om någon skriver routrar i API:t och vill dokumentera dessa får ni gärna göra det och följa stilen så att dokumentationen blir så enhetlig som möjligt.
+
+Strukturen är:
+
+- Rubrik på resursen, t.ex. Users eller Cities
+- Kort beskrivning av resursen
+- Routrarna i ordningen: POST, GET, GET by ID, PUT, DELETE
+- Vissa routes är markerade som 'Admin only – '
+
+### När dokumentationen för en resurs är klar, flytta den över den här texten. Tack!
 
 ### Get all bikes
 
-#### GET /bikes
+#### GET /api/v1/bikes
 
 #### Response
 
@@ -265,7 +332,7 @@ status 204 No Content
 
 ### Get a specific bike
 
-#### GET /bikes/{id}
+#### GET /api/v1/bikes/{id}
 
 #### Response
 
@@ -281,7 +348,7 @@ status 204 No Content
 
 ### Update bike information
 
-#### PUT /bikes/{id}
+#### PUT /api/v1/bikes/{id}
 
 #### Request
 
@@ -298,9 +365,60 @@ status 204 No Content
 { "message": "Bike updated successfully" }
 ```
 
+### Get all stations
+
+#### GET /api/v1/stations
+
+#### Response
+
+```
+[
+    {
+        "id": 1,
+        "city_id": 1,
+        "name": "Central Station",
+        "capacity": 20
+    },
+    {
+        "id": 2,
+        "city_id": 1,
+        "name": "Old Town",
+        "capacity": 15
+    }
+]
+```
+
+### Get a specific station
+
+#### GET /api/v1/stations/{id}
+
+#### Response
+
+```
+{ "id": 1, "cityId": 1, "name": "Central Station", "bikes": 10 }
+```
+
+### Add a new station
+
+#### POST /api/v1/stations
+
+**Admin only**
+
+#### Request
+
+```
+{ "cityId": 1, "name": "Södermalm", "capacity": 25 }
+```
+
+#### Response
+
+```
+{ "message": "Station added", "id": 3 }
+```
+
 ### Create a rental
 
-#### POST /bikes/{id}/rental
+#### POST /api/v1/bikes/{id}/rental
 
 ### Start a rental for a specific bike.
 
@@ -328,7 +446,7 @@ Authorization: Bearer <token>
 
 ### End a rental
 
-#### POST /bikes/{id}/rental/end
+#### POST /api/v1/bikes/{id}/rental/end
 
 **Headers**
 
@@ -352,7 +470,7 @@ Authorization: Bearer <token>
 
 ### Get user rentals
 
-#### GET /users/{id}/rentals
+#### GET /api/v1/users/{id}/rentals
 
 **Headers**
 
@@ -369,7 +487,7 @@ Authorization: Bearer <token>
 
 ### Update user balance
 
-#### PATCH /users/{id}/balance
+#### PATCH /api/v1/users/{id}/balance
 
 #### Request
 
@@ -385,7 +503,7 @@ Authorization: Bearer <token>
 
 ### Create a payment
 
-#### POST /payments
+#### POST /api/v1/payments
 
 **Headers**
 
@@ -405,7 +523,7 @@ Authorization: Bearer <token>
 
 ### Get payment details
 
-#### GET /payments/{id}
+#### GET /api/v1/payments/{id}
 
 #### Response
 
@@ -421,7 +539,7 @@ Authorization: Bearer <token>
 
 ### Get all zones
 
-#### GET /zones
+#### GET /api/v1/zones
 
 #### Response
 
@@ -433,7 +551,7 @@ Authorization: Bearer <token>
 
 ### Add a new zone
 
-#### POST /zones
+#### POST /api/v1/zones
 
 **Admin only**
 
@@ -448,6 +566,33 @@ Authorization: Bearer <token>
 ```
 { "message": "Zone added successfully", "id": 3 }
 ```
+
+### Authentication
+
+OAuth 2.0 is used for authentication.
+Obtain a token by registering or logging in, then include it in each request:
+
+Authorization: Bearer <token>
+
+### Register
+
+**POST /oauth/register**
+
+Register a new user via OAuth.
+
+#### Request
+
+#### Response
+
+### Login
+
+**POST /oauth/login**
+
+Authenticate a user and receive an access token.
+
+#### Request
+
+#### Response
 
 ### Status codes
 
