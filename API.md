@@ -52,6 +52,121 @@ Authenticate a user and receive an access token.
 
 #### Response
 
+### Users
+
+#### POST /users/
+
+```
+{
+    "username": "Anna Svensson",
+    "email": "anna@example.com",
+    "password": "xxxx"
+}
+```
+
+#### Response
+
+```
+{
+    "id": 40,
+    "username": "Anna Svensson",
+    "email": "anna@example.com",
+}
+
+```
+
+#### GET /users/
+
+#### Response
+
+```
+{
+    "id": 40,
+    "username": "Anna Svensson",
+    "email": "anna@example.com",
+},
+{
+    "id": 41,
+    "username": "Anders Ericsson",
+    "email": "Anders@example.com",
+}
+```
+
+#### GET /users/{id}
+
+Example:
+
+GET users/40
+
+#### Response
+
+```
+{
+    "id": 40,
+    "username": "Anna Svensson",
+    "email": "anna@example.com",
+}
+```
+
+#### PUT /users/{id}
+
+Example:
+
+PUT users/40
+
+```
+{
+    "username": "Anna Holm",
+    "password": "XXXX"
+    "email": "anna.H@example.com",
+}
+```
+
+#### Response
+
+```
+{
+    "id": 40,
+    "username": "Anna Holm",
+    "email": "anna.H@example.com",
+}
+```
+
+#### PATCH /users/{id}
+
+Example:
+
+PATCH users/40
+
+```
+{
+    "username": "Anna Holm",
+    "password": "XXX000"
+    "email": "anna.Holm@example.com",
+}
+```
+
+#### Response
+
+```
+{
+    "id": 40,
+    "username": "Anna Holm",
+    "email": "anna.Holm@example.com",
+}
+```
+
+#### DELETE /users/{id}
+
+Example:
+DELETE users/40
+
+#### Response
+
+```
+status 204 No Content
+```
+
 ### Get all cities
 
 #### GET /cities
@@ -232,25 +347,6 @@ Authorization: Bearer <token>
     "rentalId": 612,
     "totalCost": 30.50,
     "status": "completed"
-}
-```
-
-### Get user details
-
-#### GET /users/{id}
-
-**Headers**
-
-Authorization: Bearer <token>
-
-#### Response
-
-```
-{
-    "id": 40,
-    "name": "Anna Svensson",
-    "email": "anna@example.com",
-    "balance": 120.0
 }
 ```
 
