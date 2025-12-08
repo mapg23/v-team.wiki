@@ -302,6 +302,179 @@ DELETE /api/v1/cities/4
 status 204 No Content
 ```
 
+### Bikes in a City
+
+#### GET /api/v1/cities/{id}/bikes
+
+Hämtar alla cyklar i en stad
+
+Example:
+
+GET /api/v1/cities/3/bikes
+
+#### Response
+
+```
+[
+    {
+        "id": 5,
+        "status": 10,
+        "battery": 90,
+        "location": "57.782700,14.161870",
+        "occupied": 0,
+        "city_id": 3
+    },
+    {
+        "id": 6,
+        "status": 10,
+        "battery": 50,
+        "location": "57.782700,14.161870",
+        "occupied": 0,
+        "city_id": 3
+    }
+]
+```
+
+#### GET /api/v1/cities/{id}/bike/{bikeId}
+
+Hämtar en specifik cykel i en specifik stad.
+
+Example:
+
+GET /api/v1/cities/3/bike/5
+
+```
+{
+    "id": 5,
+    "status": 10,
+    "battery": 90,
+    "location": "57.782700,14.161870",
+    "occupied": 0,
+    "city_id": 3
+}
+```
+
+### Bikes
+
+This resource manages bikes in the system, including creating, reading, updating, and deleting bike information.
+
+#### POST /api/v1/bikes
+
+Admin only – Creates a new bike.
+
+#### Request
+
+```
+{
+    "status": 10,
+    "battery": 0,
+    "location": "57.8602,14.1240",
+    "occupied": 0,
+    "city_id": 1
+}
+```
+
+#### Response
+
+```
+{
+    "message": "Bike created",
+    "id": 9
+}
+```
+
+#### GET /api/v1/bikes
+
+Get all bikes in the database.
+
+#### Response
+
+```
+[
+    {
+        "id": 1,
+        "status": 10,
+        "battery": 100,
+        "location": "57.7815,14.1657",
+        "occupied": 0,
+        "city_id": 1
+    },
+    {
+        "id": 3,
+        "status": 10,
+        "battery": 100,
+        "location": "57.782563,14.165719",
+        "occupied": 0,
+        "city_id": 2
+    }
+]
+```
+
+#### GET /api/v1/bikes/{id}
+
+Get a bike by ID.
+
+Example:
+
+GET /api/v1/bikes/5
+
+#### Response
+
+```
+{
+    "id": 8,
+    "status": 10,
+    "battery": 0,
+    "location": "57.8602,14.1240",
+    "occupied": 0,
+    "city_id": 1
+}
+```
+
+#### PUT /api/v1/bikes/{id}
+
+Updates all information of a bike by ID.
+
+Example:
+
+PUT /api/v1/bikes/8
+
+#### Request
+
+```
+{
+    "status": 10,
+    "battery": 100,
+    "location": "57.8602,14.1240",
+    "occupied": 0,
+    "city_id": 1
+}
+```
+
+#### Response
+
+```
+{
+    "message": "Bike updated" ---> kanske ändras till att returnera hela objektet.
+}
+```
+
+#### DELETE /api/v1/bikes/{id}
+
+Deletes a bike by ID.
+
+Example:
+
+DELETE /api/v1/bikes/5
+
+#### Response
+
+```
+{
+    "message": "Bike deleted" --> kanske ändras till status 204 no content
+}
+```
+
 ## Till teamet:
 
 ### Kommer att justeras härifrån och ner under själva programmeringen ⚠️ Pågående arbete!
@@ -311,8 +484,12 @@ Om någon skriver routrar i API:t och vill dokumentera dessa får ni gärna gör
 Strukturen är:
 
 - Rubrik på resursen, t.ex. Users eller Cities
+
 - Kort beskrivning av resursen
-- Routrarna i ordningen: POST, GET, GET by ID, PUT, DELETE
+
+- Routrarna i ordningen: POST, GET, GET by ID, PUT, DELETE, sedan GET igen vid mixade resurser t.ex
+  GET /api/v1/cities/{id}/bikes.
+
 - Vissa routes är markerade som 'Admin only – '
 
 ### När dokumentationen för en resurs är klar, flytta den över den här texten. Tack!
