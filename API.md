@@ -478,10 +478,37 @@ Authorization: Bearer <token>
 
 #### Response
 
+Tidigare:
+
 ```
 [
     { "rentalId": 980, "bikeId": 1, "duration": 14, "cost": 25.50 },
     { "rentalId": 975, "bikeId": 3, "duration": 22, "cost": 40.00 }
+]
+```
+
+Kanske uppdateras till:
+
+```
+[
+    {
+    "rentalId": 980,
+    "bikeId": 1,
+    "startTime": "2024-12-01T10:15:00Z",
+    "endTime": null,
+    "duration": 14,
+    "cost": 25.50,
+    "status": "active"
+    },
+    {
+    "rentalId": 975,
+    "bikeId": 3,
+    "startTime": "2024-11-28T14:30:00Z",
+    "endTime": "2024-11-28T14:52:00Z",
+    "duration": 22,
+    "cost": 40.00,
+    "status": "completed"
+    }
 ]
 ```
 
