@@ -243,7 +243,7 @@ Example:
 
 GET /api/v1/cities/1
 
-#### Response
+#### Response (Kommer att uppdateras med bikes_count, stations, och eventuellt annat efter diskussion)
 
 ```
 [
