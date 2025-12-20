@@ -1314,8 +1314,6 @@ GET /api/v1/parkings/1/bikes
 500: server error
 ```
 
-/////////////////////////////////////////
-
 ### Auth
 
 ### Auth
