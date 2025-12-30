@@ -1316,8 +1316,6 @@ GET /api/v1/parkings/1/bikes
 
 ### Auth
 
-### Auth
-
 This resource handles authentication and authorization for users. It provides endpoints for registering new users, logging in via email/password, OAuth login, and generating encrypted states for OAuth flows. It issues JWTs for authenticated sessions and ensures input validation for security.
 
 ### POST /api/v1/register
