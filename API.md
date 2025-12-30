@@ -791,7 +791,7 @@ Moves a bike to a different zone.
 
 Example:
 
-PUT /api/v1/bikes/4/move
+PUT /api/v1/bikes/1/move
 
 #### Request
 
@@ -799,7 +799,7 @@ PUT /api/v1/bikes/4/move
 
 {
     "zoneType": "charging",
-    "zoneId": 2
+    "zoneId": 1
 }
 
 ```
@@ -807,20 +807,24 @@ PUT /api/v1/bikes/4/move
 #### Response
 
 ```
-
 {
-    "id": 4,
-    "status": 10,
-    "battery": 65,
-    "latitude": "57.916800",
-    "longitude": "14.053100",
-    "occupied": 0,
-    "city_id": 2,
-    "current_zone_type": "charging",
-    "current_zone_id": 2
+    "bike": {
+        "id": 1,
+        "status": 10,
+        "battery": 88,
+        "latitude": "57.863500",
+        "longitude": "14.129200",
+        "occupied": 0,
+        "city_id": 1,
+        "current_zone_type": "charging",
+        "current_zone_id": 1
+    },
+    "simulator": "ok"
 }
 
 ```
+
+simulator can be "ok" if the update succeeded, or "failed" if the simulator could not be updated.
 
 #### HTTP Codes
 
