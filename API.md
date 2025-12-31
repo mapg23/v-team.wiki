@@ -600,6 +600,8 @@ Admin only – Creates a new bike.
     "currentZoneId": 2
 }
 
+The fields currentZoneType and currentZoneId are optional. They are null when no zone type or zone ID is provided. In this case, it is considered free parking.
+
 ```
 
 #### Response
