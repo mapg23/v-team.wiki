@@ -810,23 +810,18 @@ PUT /api/v1/bikes/1/move
 
 ```
 {
-    "bike": {
-        "id": 1,
-        "status": 10,
-        "battery": 88,
-        "latitude": "57.863500",
-        "longitude": "14.129200",
-        "occupied": 0,
-        "city_id": 1,
-        "current_zone_type": "charging",
-        "current_zone_id": 1
-    },
-    "simulator": "ok"
+    "id": 1,
+    "status": 10,
+    "battery": 88,
+    "latitude": "57.863500",
+    "longitude": "14.129200",
+    "occupied": 0,
+    "city_id": 1,
+    "current_zone_type": "charging",
+    "current_zone_id": 1
 }
 
 ```
-
-simulator can be "ok" if the update succeeded, or "failed" if the simulator could not be updated.
 
 #### HTTP Codes
 
