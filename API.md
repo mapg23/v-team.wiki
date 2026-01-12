@@ -802,12 +802,9 @@ PUT /api/v1/bikes/1/move
 {
     "zoneType": "charging",
     "zoneId": 1,
-    "occupied": 0
 }
 
 ```
-
-0 = free, 1 = occupied
 
 #### Response
 
