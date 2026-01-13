@@ -37,7 +37,6 @@ Frontend (web & mobile) sends requests to the API, the backend handles the logic
 2. [Cities](#cities)
    - [GET /api/v1/cities](#get-apiv1cities)
    - [GET /api/v1/cities/{id}](#get-apiv1citiesid)
-   - [PUT /api/v1/cities/{id}](#put-apiv1citiesid)
    - [GET /api/v1/cities/{id}/bikes](#get-apiv1citiesidbikes)
    - [GET /api/v1/cities/{id}/stations](#get-apiv1citiesidstations)
    - [GET /api/v1/cities/{id}/parkings](#get-apiv1citiesidparkings)
@@ -66,12 +65,12 @@ Frontend (web & mobile) sends requests to the API, the backend handles the logic
 6. [Auth](#auth)
    - [POST /api/v1/auth/register](#post-apiv1authregister)
    - [POST /api/v1/auth/login](#post-apiv1authlogin)
-7. [Stripe Payments](#stripe-payments)
+7. [Payments](#payments)
    - [POST /api/v1/payment/create-intent](#post-apiv1paymentcreate-intent)
    - [GET /api/v1/payments/user/{id}](#get-apiv1paymentsuserid)
 8. [Trips](#trips)
-   - [POST /api/v1/trips](#post-apiv1trips)
-   - [PUT /api/v1/trips/{id}](#put-apiv1tripsid)
+   - [POST /api/v1/trips/start](#post-apiv1tripsstart)
+   - [GET /api/v1/trips](#get-apiv1trips)
    - [DELETE /api/v1/trips/{id}](#delete-apiv1tripsid)
    - [GET /api/v1/trips/user/{id}](#get-apiv1tripsuserid)
    - [GET /api/v1/trips/{id}](#get-apiv1tripsid)
@@ -80,7 +79,8 @@ Frontend (web & mobile) sends requests to the API, the backend handles the logic
    - [GET /api/v1/prices/{cityId}](#get-apiv1pricescityid)
    - [PUT /api/v1/prices/{cityId}](#put-apiv1pricescityid)
 10. [Wallets](#wallets)
-    - [GET /api/v1/wallets/user/{id}](#get-apiv1wallets)
+    - [GET /api/v1/wallets/user/{id}](#get-apiv1walletsuserid)
+11. [Status codes for bikes](#status-codes-for-bikes)
 
 ### Users
 
@@ -1214,11 +1214,13 @@ GET /api/v1/parkings/2
 
 Updates a parking zone by its ID.
 
-#### Request
+Example:
 
 ```
 PUT /api/v1/parkings/2
 ```
+
+#### Request
 
 ```
 {
@@ -1544,9 +1546,13 @@ POST /api/v1/trips/bike/2/end
 500: Server error
 ```
 
-#### DELETE /api/v1/trips/1
+#### DELETE /api/v1/trips/{id}
 
 Deletes a trip with a given ID.
+
+Example:
+
+DELETE /api/v1/trips/1
 
 #### Response
 
@@ -1637,9 +1643,13 @@ Returns all trips.
 500: Server error
 ```
 
-#### GET /api/v1/trips/user/1
+#### GET /api/v1/trips/user/{id}
 
 Retrieves all trips for a specific user by their user ID.
+
+Example:
+
+GET /api/v1/trips/user/1
 
 #### Response
 
@@ -1720,6 +1730,10 @@ Retrieves a trip by its trip ID.
 200: OK
 500: Server error
 ```
+
+### Prices
+
+This resource manages pricing for cities. It allows creating, updating, and retrieving pricing information such as start fees, minute fees, parking fees, and discount multipliers for a specific city.
 
 #### GET /api/v1/prices/{cityId}
 
@@ -1816,6 +1830,10 @@ PUT /api/v1/prices/1
 500: Server error
 ```
 
+### Wallets
+
+This resource manages user wallets. It allows retrieving the current balance for a specific user.
+
 #### GET /api/v1/wallets/user/{id}
 
 Returns balance for a specific user.
@@ -1841,6 +1859,6 @@ GET /api/v1/wallets/user/2
 500: Server error
 ```
 
-### Status codes för bikes:
+### Status codes for bikes
 
 ![Status codes](./assets/status-codes.png)
