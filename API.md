@@ -64,20 +64,23 @@ Frontend (web & mobile) sends requests to the API, the backend handles the logic
    - [DELETE /api/v1/parkings/{id}](#delete-apiv1parkingsid)
    - [GET /api/v1/parkings/{id}/bikes](#get-apiv1parkingsidbikes)
 6. [Auth](#auth)
-   - [POST /api/v1/register](#post-apiv1register-1)
-   - [POST /api/v1/login](#post-apiv1login-1)
-   - [POST /api/v1/oauth/login](#post-apiv1oauthlogin)
-   - [POST /api/v1/oauth/get_state](#post-apiv1oauthget_state)
+   - [POST /api/v1/auth/register](#post-apiv1authregister)
+   - [POST /api/v1/auth/login](#post-apiv1authlogin)
 7. [Stripe Payments](#stripe-payments)
-   - [POST /api/v1/create-intent](#post-apiv1create-intent)
-   - [POST /api/v1/payment-success](#post-apiv1payment-success)
-   - [POST /api/v1/webhook](#post-apiv1webhook)
+   - [POST /api/v1/payment/create-intent](#post-apiv1paymentcreate-intent)
+   - [GET /api/v1/payments/user/{id}](#get-apiv1paymentsuserid)
 8. [Trips](#trips)
    - [POST /api/v1/trips](#post-apiv1trips)
    - [PUT /api/v1/trips/{id}](#put-apiv1tripsid)
    - [DELETE /api/v1/trips/{id}](#delete-apiv1tripsid)
    - [GET /api/v1/trips/user/{id}](#get-apiv1tripsuserid)
    - [GET /api/v1/trips/{id}](#get-apiv1tripsid)
+9. [Prices](#prices)
+   - [POST /api/v1/prices](#post-apiv1prices)
+   - [GET /api/v1/prices/{cityId}](#get-apiv1pricescityid)
+   - [PUT /api/v1/prices/{cityId}](#put-apiv1pricescityid)
+10. [Wallets](#wallets)
+    - [GET /api/v1/wallets/user/{id}](#get-apiv1wallets)
 
 ### Users
 
@@ -103,9 +106,10 @@ Creates a new user in the system.
 ```
 [
     {
-        "id": 40,
+        "id": 12,
         "username": "Anna Svensson",
-        "email": "anna@example.com"
+        "email": "anna@example.com",
+        "role": "user"
     }
 ]
 ```
@@ -113,9 +117,9 @@ Creates a new user in the system.
 #### HTTP Codes
 
 ```
-201: user created successfully
-400: validation error (missing fields or invalid email)
-500: server error
+201: Created
+400: Validation error (missing fields or invalid email)
+500: Server error
 ```
 
 #### GET /api/v1/users
@@ -127,14 +131,19 @@ Admin only – Get all users in the database.
 ```
 [
     {
-        "id": 40,
-        "username": "Anna Svensson",
-        "email": "anna@example.com"
+        "id": 1,
+        "username": "alice",
+        "email": "alice@example.com"
     },
     {
-        "id": 41,
-        "username": "Anders Ericsson",
-        "email": "anders@example.com"
+        "id": 2,
+        "username": "bob",
+        "email": "bob@example.com"
+    },
+    {
+        "id": 3,
+        "username": "charlie",
+        "email": "charlie@example.com"
     }
 ]
 ```
@@ -142,9 +151,9 @@ Admin only – Get all users in the database.
 #### HTTP Codes
 
 ```
-200: list of users
-400: invalid email format
-500: server error
+200: OK
+400: Invalid email format
+500: Server error
 ```
 
 #### GET /api/v1/users/{id}
@@ -153,16 +162,17 @@ Get a user by ID.
 
 Example:
 
-GET /api/v1/users/40
+GET /api/v1/users/2
 
 #### Response
 
 ```
 [
     {
-        "id": 40,
-        "username": "Anna Svensson",
-        "email": "anna@example.com"
+        "id": 2,
+        "username": "bob",
+        "email": "bob@example.com",
+        "role": "user"
     }
 ]
 ```
@@ -181,19 +191,16 @@ Updates all information of a user by ID.
 
 Example:
 
-PUT /api/v1/users/40
+PUT /api/v1/users/2
 
 #### Request
 
 ```
-
 {
-    "username": "Anna Holm",
-    "password": "XXXX",
-    "email": "anna.H@example.com"
+    "username": "bob",
+    "email": "bob@example.com",
+    "role": "admin"
 }
-
-
 ```
 
 #### Response
@@ -201,9 +208,10 @@ PUT /api/v1/users/40
 ```
 [
     {
-        "id": 40,
-        "username": "Anna Holm",
-        "email": "anna.H@example.com"
+        "id": 2,
+        "username": "bob",
+        "email": "bob@example.com",
+        "role": "admin"
     }
 ]
 ```
@@ -211,9 +219,9 @@ PUT /api/v1/users/40
 #### HTTP Codes
 
 ```
-200: updated user
-400: invalid user ID
-500: server error
+200: OK
+400: Invalid user ID
+500: Server error
 ```
 
 #### PATCH /api/v1/users/{id}
@@ -228,9 +236,9 @@ PATCH /api/v1/users/40
 
 ```
 {
-    "username": "Anna Holm",
-    "password": "XXX000",
-    "email": "anna.Holm@example.com"
+    "username": "bob",
+    "email": "bobby@example.com",
+    "role": "admin"
 }
 
 ```
@@ -240,9 +248,10 @@ PATCH /api/v1/users/40
 ```
 [
     {
-        "id": 40,
-        "username": "Anna Holm",
-        "email": "anna.Holm@example.com"
+        "id": 2,
+        "username": "bob",
+        "email": "bobby@example.com",
+        "role": "admin"
     }
 ]
 ```
@@ -250,9 +259,9 @@ PATCH /api/v1/users/40
 #### HTTP Codes
 
 ```
-200: updated user
-400: invalid user ID
-500: server error
+200: OK
+400: Invalid user ID
+500: Server error
 ```
 
 #### DELETE /api/v1/users/{id}
@@ -261,20 +270,20 @@ Deletes a user by ID.
 
 Example:
 
-DELETE /api/v1/users/40
+DELETE /api/v1/users/1
 
 #### Response
 
 ```
-status 204 No Content
+204 No Content
 ```
 
 #### HTTP Codes
 
 ```
-204: user deleted successfully
-400: invalid user ID
-500: server error
+204: No Content
+400: Invalid user ID
+500: Server error
 ```
 
 ### Cities
@@ -309,11 +318,11 @@ Admin only – Creates a new city.
 #### HTTP Codes
 
 ```
-201: city created successfully
-400: name is missing
-404: city not found via geocoding
-409: city already exists
-500: server error
+201: OK
+400: Name is missing
+404: City not found via geocoding
+409: City already exists
+500: Server error
 ```
 
 #### GET /api/v1/cities
@@ -349,8 +358,8 @@ Get a list of all cities.
 #### HTTP Codes
 
 ```
-200: list of cities or single city
-500: server error
+200: OK
+500: Server error
 ```
 
 #### GET /api/v1/cities/{id}
@@ -380,10 +389,10 @@ GET /api/v1/cities/1
 #### HTTP Codes
 
 ```
-200: city details
-400: invalid city ID
-404: city not found
-500: server error
+200: OK
+400: Invalid city ID
+404: Not found
+500: Server error
 ```
 
 #### DELETE /api/v1/cities/{id}
@@ -397,15 +406,15 @@ DELETE /api/v1/cities/4
 #### Response
 
 ```
-status 204 No Content
+204 No Content
 ```
 
 #### HTTP Codes
 
 ```
-204: city deleted successfully
-400: invalid city ID
-500: server error
+204: No Content
+400: Invalid city ID
+500: Server error
 ```
 
 ### Bikes in a City
@@ -461,9 +470,9 @@ GET /api/v1/cities/3/bikes
 #### HTTP Codes
 
 ```
-200: list of bikes
-404: city not found
-500: server error
+200: OK
+404: Not found
+500: Server error
 ```
 
 #### GET /api/v1/cities/{id}/stations
@@ -500,10 +509,10 @@ GET /api/v1/cities/3/stations
 #### HTTP Codes
 
 ```
-200: list of stations
-400: invalid city ID
-404: city not found
-500: server error
+200: OK
+400: Invalid city ID
+404: Not found
+500: Server error
 ```
 
 #### GET /api/v1/cities/{id}/parkings
@@ -540,10 +549,10 @@ GET /api/v1/cities/3/parkings
 #### HTTP Codes
 
 ```
-200: list of parking zones
-400: invalid city ID
-404: city not found
-500: server error
+200: OK
+400: Invalid city ID
+404: Not found
+500: Server error
 ```
 
 #### GET /api/v1/cities/{id}/bike/{bikeId}
@@ -573,9 +582,9 @@ GET /api/v1/cities/1/bike/2
 #### HTTP Codes
 
 ```
-200: bike found
-404: city or bike not found
-500: server error
+200: OK
+404: City or bike not found
+500: Server error
 ```
 
 ### Bikes
@@ -623,9 +632,9 @@ The fields currentZoneType and currentZoneId are optional. They are null when no
 #### HTTP Codes
 
 ```
-201: bike created successfully
-400: missing or invalid fields
-500: server error
+201: Created
+400: Missing or invalid fields
+500: Server error
 ```
 
 #### GET /api/v1/bikes
@@ -675,8 +684,8 @@ Gets all bikes.
 #### HTTP Codes
 
 ```
-200: list of bikes
-500: server error
+200: OK
+500: Server error
 ```
 
 #### GET /api/v1/bikes/{id}
@@ -706,10 +715,10 @@ GET /api/v1/bikes/1
 #### HTTP Codes
 
 ```
-200: bike found
-400: invalid bike ID
-404: bike not found
-500: server error
+200: OK
+400: Invalid bike ID
+404: Not found
+500: Server error
 ```
 
 #### PUT /api/v1/bikes/{id}
@@ -754,10 +763,10 @@ PUT /api/v1/bikes/1
 #### HTTP Codes
 
 ```
-200: bike updated successfully
-400: invalid bike ID or invalid zone
-404: bike not found
-500: server error
+200: OK
+400: Invalid bike ID or invalid zone
+404: Not found
+500: Server error
 ```
 
 #### DELETE /api/v1/bikes/{id}
@@ -772,7 +781,7 @@ DELETE /api/v1/bikes/5
 
 ```
 
-status 204 No Content
+204 No Content
 
 ```
 
@@ -780,10 +789,10 @@ status 204 No Content
 
 ```
 
-204: bike deleted successfully
-400: invalid bike ID
-404: bike not found
-500: server error
+204: No Content
+400: Invalid bike ID
+404: Not found
+500: Server error
 
 ```
 
@@ -826,10 +835,10 @@ PUT /api/v1/bikes/1/move
 #### HTTP Codes
 
 ```
-200: bike moved successfully
-400: invalid zone type, zone ID, or coordinates
-404: bike not found
-500: server error
+200: OK
+400: Invalid zone type, zone ID, or coordinates
+404: Not found
+500: Server error
 ```
 
 ### Stations
@@ -876,10 +885,10 @@ POST /api/v1/stations
 #### HTTP Codes
 
 ```
-201: station created successfully
-400: missing required fields or invalid data
-404: city or station not found
-500: server error
+201: Created
+400: Missing required fields or invalid data
+404: Not found
+500: Server error
 ```
 
 #### GET /api/v1/stations
@@ -925,8 +934,8 @@ GET /api/v1/stations?cityId=3
 #### HTTP Codes
 
 ```
-200: list of stations
-500: server error
+200: OK
+500: Server error
 ```
 
 #### GET /api/v1/stations/{id}
@@ -953,10 +962,10 @@ GET /api/v1/stations/5
 #### HTTP Codes
 
 ```
-200: station found
-400: invalid station ID
-404: station not found
-500: server error
+200: OK
+400: Invalid station ID
+404: Not found
+500: Server error
 ```
 
 #### PUT /api/v1/stations/{id}
@@ -995,10 +1004,10 @@ PUT /api/v1/stations/5
 #### HTTP Codes
 
 ```
-200: station updated successfully
-400: invalid station ID
-404: station not found
-500: server error
+200: OK
+400: Invalid station ID
+404: Not found
+500: Server error
 ```
 
 #### DELETE /api/v1/stations/{id}
@@ -1012,16 +1021,16 @@ DELETE /api/v1/stations/5
 #### Response
 
 ```
-status 204 No Content
+204 No Content
 ```
 
 #### HTTP Codes
 
 ```
-204: station deleted successfully
-400: invalid station ID
-404: station not found
-500: server error
+204: No Content
+400: Invalid station ID
+404: Not found
+500: Server error
 ```
 
 #### GET /api/v1/stations/{id}/bikes
@@ -1079,10 +1088,10 @@ GET /api/v1/stations/2/bikes
 #### HTTP Codes
 
 ```
-200: list of bikes
-400: invalid station ID
-404: station not found
-500: server error
+200: OK
+400: Invalid station ID
+404: Not found
+500: Server error
 ```
 
 ### Parkings
@@ -1121,21 +1130,15 @@ Admin only – Creates a new parking zone.
 #### HTTP Codes
 
 ```
-201: parking zone created successfully
-400: missing required fields
-404: parking zone not found
-500: server error
+201: Created
+400: Missing required fields
+404: Not found
+500: Server error
 ```
 
 ### GET /api/v1/parkings
 
 Gets all parking zones.
-
-#### Request
-
-```
-GET /api/v1/parkings
-```
 
 #### Response
 
@@ -1171,15 +1174,15 @@ GET /api/v1/parkings
 #### HTTP Codes
 
 ```
-200: list of parking zones
-500: server error
+200: OK
+500: Server error
 ```
 
 ### GET /api/v1/parkings/{id}
 
 Gets a specific parking zone by its ID.
 
-#### Request
+Example:
 
 ```
 GET /api/v1/parkings/2
@@ -1201,10 +1204,10 @@ GET /api/v1/parkings/2
 #### HTTP Codes
 
 ```
-200: parking zone found
-400: invalid parking ID
-404: parking zone not found
-500: server error
+200: OK
+400: Invalid parking ID
+404: Not found
+500: Server error
 ```
 
 ### PUT /api/v1/parkings/{id}
@@ -1243,17 +1246,17 @@ PUT /api/v1/parkings/2
 #### HTTP Codes
 
 ```
-200: parking zone updated successfully
-400: invalid parking ID
-404: parking zone not found
-500: server error
+200: OK
+400: Invalid parking ID
+404: Not found
+500: Server error
 ```
 
 ### DELETE /api/v1/parkings/{id}
 
 Deletes a parking zone by its ID.
 
-#### Example
+Example:
 
 ```
 DELETE /api/v1/parkings/2
@@ -1262,23 +1265,23 @@ DELETE /api/v1/parkings/2
 #### Response
 
 ```
-status 204 No Content
+204 No Content
 ```
 
 #### HTTP Codes
 
 ```
-204: parking zone deleted successfully
-400: invalid parking ID
-404: parking zone not found
-500: server error
+204: No Content
+400: Invalid parking ID
+404: Not found
+500: Server error
 ```
 
 ### GET /api/v1/parkings/{id}/bikes
 
 Gets all bikes in a specific parking zone.
 
-#### Example
+Example:
 
 ```
 GET /api/v1/parkings/1/bikes
@@ -1309,49 +1312,52 @@ GET /api/v1/parkings/1/bikes
 #### HTTP Codes
 
 ```
-200: list of bikes
-400: invalid parking ID
-404: parking zone not found
-500: server error
+200: OK
+400: Invalid parking ID
+404: Not found
+500: Server error
 ```
 
 ### Auth
 
 This resource handles authentication and authorization for users. It provides endpoints for registering new users, logging in via email/password, OAuth login, and generating encrypted states for OAuth flows. It issues JWTs for authenticated sessions and ensures input validation for security.
 
-### POST /api/v1/register
+### POST /api/v1/auth/register
 
-Registers a new user in the system.
+Registers a new user in the system with authentication.
 
 #### Request
 
 ```
 {
-    "email": "anna@example.com",
-    "password": "xxxx",
-    "username": "Anna Svensson"
+  "email": "test2@example.com",
+  "password": "password123",
+  "username": "testuser"
 }
 ```
 
 #### Response
 
 ```
-{
-    "id": 40,
-    "email": "anna@example.com",
-    "username": "Anna Svensson"
-}
+[
+    {
+        "id": 5,
+        "username": "testuser",
+        "email": "test2@example.com",
+        "role": "user"
+    }
+]
 ```
 
 #### HTTP Codes
 
 ```
-200: user registered successfully
-400: validation error (invalid fields or user already exists)
-500: server error
+200: OK
+400: Validation error (invalid fields or user already exists)
+500: Server error
 ```
 
-### POST /api/v1/login
+### POST /api/v1/auth/login
 
 Logs in a user using email/password credentials. Returns a JWT if successful.
 
@@ -1359,9 +1365,8 @@ Logs in a user using email/password credentials. Returns a JWT if successful.
 
 ```
 {
-    "email": "anna@example.com",
-    "password": "xxxx",
-    "username": "Anna Svensson"
+  "email": "test2@example.com",
+  "password": "password123"
 }
 ```
 
@@ -1376,77 +1381,16 @@ Logs in a user using email/password credentials. Returns a JWT if successful.
 #### HTTP Codes
 
 ```
-200: login successful
-401: invalid credentials
-500: server error
-```
-
-### POST /api/v1/oauth/login
-
-Logs in or registers a user via OAuth provider and returns a JWT.
-
-#### Request
-
-```
-{
-    "rawState": "...",
-    "encryptedState": "...",
-    "code": "...",
-    "code_verifier": "..."
-}
-```
-
-#### Response
-
-```
-{
-    "jwt": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-}
-```
-
-#### HTTP Codes
-
-```
-200: login successful
-401: invalid OAuth credentials
-500: server error
-```
-
----
-
-### POST /api/v1/oauth/get_state
-
-Generates an encrypted OAuth state value for security.
-
-#### Request
-
-```
-{
-    "state": "some-random-value"
-}
-```
-
-#### Response
-
-```
-{
-    "encryptedState": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-}
-```
-
-#### HTTP Codes
-
-```
-200: encrypted state generated
-400: invalid input
-500: server error
+200: OK
+401: Invalid credentials
+500: Server error
 ```
 
 ### Payments
 
 This resource manages user payments through Stripe, including creating payment intents and updating user wallet balances after successful payments.
 
-#### POST /api/v1/create-intent
+#### POST /api/v1/payment/create-intent
 
 Creates a Stripe payment intent.
 
@@ -1454,98 +1398,65 @@ Creates a Stripe payment intent.
 
 ```
 {
-    "amount": 5000  // Amount in öre (e.g., 5000 = 50 SEK)
+    "amount": 1000,
+    "id": 1
 }
+
 ```
+
+id – ID of the user making the payment
+
+amount – Payment amount in öre (e.g., 1000 = 10.00 SEK)
 
 #### Response
 
 ```
 {
-    "clientSecret": "pi_1Hxxxx_secret_xxxxx"
+    "clientSecret": "pi_3SovaqEthuRq4UFn0njOJt4B_secret_YmorXuw7xjQlpH70wiuEn169c"
 }
 ```
 
 #### HTTP Codes
 
 ```
-200: client secret returned
-500: server error
+200: OK
+500: Server error
 ```
 
-#### POST /api/v1/payment-success
+#### GET /api/v1/payments/user/{id}
 
-Updates user wallet balance after a successful payment.
-
-#### Request
+Example:
 
 ```
-{
-    "userId": 3,
-    "intentId": "pi_1Hxxxx",
-    "status": "succeeded"
-}
+GET /api/v1/payments/user/2
 ```
+
+Returns balance for a specific user.
 
 #### Response
 
 ```
 {
-    "added": 50,    // Amount added in SEK
-    "balance": 120  // New wallet balance in SEK
+    "id": 2,
+    "user_id": 2,
+    "balance": "57.00"
 }
 ```
 
-#### HTTP Codes
+#### HTTP codes
 
 ```
-200: payment processed successfully
-500: server error
-```
-
-### Stripe Webhooks
-
-These routes handles incoming Stripe webhook events, verifying their signatures and processing payment-related notifications.
-
-#### POST /api/v1/webhook
-
-Receives events from Stripe and verifies their signature. Handles events such as payment intent success and payment method attachment.
-
-#### Request
-
-```
-Headers:
-  stripe-signature: <signature from Stripe>
-Body:
-  Raw JSON payload sent by Stripe
-```
-
-#### Response
-
-```
-{
-    "received": true
-}
-```
-
-#### HTTP Codes
-
-```
-200: webhook received and verified
-400: signature verification failed or invalid request
+200: OK
+500: Server error
 ```
 
 ### Trips
 
 This resource manages user trips. It allows starting, ending, fetching, and deleting trips, as well as retrieving all trips for a specific user.
 
-#### POST /api/v1/trips
+#### POST /api/v1/trips/start
 
 Starts a new trip.
-
-Example:
-
-POST /api/v1/trips
 
 #### Request
 
@@ -1559,176 +1470,375 @@ POST /api/v1/trips
 #### Response
 
 ```
+{
+    "id": 6,
+    "scooter_id": 2,
+    "user_id": 1,
+    "start_time": "2026-01-12T23:06:54.000Z",
+    "start_latitude": "57.862500",
+    "start_longitude": "14.127750",
+    "start_zone_type": "parking"
+}
+```
+
+#### HTTP Codes
+
+```
+201: Created
+500: Server error
+```
+
+#### GET /api/v1/trips/bike/{id}/current-cost
+
+Retrieves the cost of a trip for the specified bike ID.
+
+Example:
+
+GET /api/v1/trips/bike/2/current-cost
+
+#### Response
+
+```
+"93.13"
+```
+
+#### HTTP Codes
+
+```
+200: OK
+404: Not found
+500: Server error
+```
+
+#### POST /api/v1/trips/bike/{id}/end
+
+Ends the trip for the specified bike ID.
+
+Example:
+
+POST /api/v1/trips/bike/2/end
+
+```
+{
+    "id": 7,
+    "user_id": 1,
+    "scooter_id": 2,
+    "cost": "121.69",
+    "payment_status": "paid",
+    "start_latitude": "57.862500",
+    "start_longitude": "14.127750",
+    "start_zone_type": "parking",
+    "end_latitude": "57.862500",
+    "end_longitude": "14.127750",
+    "end_zone_type": "parking",
+    "start_time": "2026-01-12T23:06:54.000Z",
+    "end_time": "2026-01-12T23:47:56.000Z"
+}
+```
+
+#### HTTP Codes
+
+```
+200: OK
+404: Not found
+500: Server error
+```
+
+#### DELETE /api/v1/trips/1
+
+Deletes a trip with a given ID.
+
+#### Response
+
+```
+204 No Content
+```
+
+#### HTTP Codes
+
+```
+204: No Content
+404: Not Found
+500: Server error
+```
+
+#### GET /api/v1/trips/bikes-in-use
+
+Returns all bikes that are currently in use (i.e., bikes with active trips).
+
+#### Response
+
+```
 [
-  {
-    "id": 5,
-    "userId": 1,
-    "bikeId": 2,
-    "startTime": "2025-12-19T10:15:30.000Z",
-    "endTime": null,
-    "startLocation": {
-      "latitude": 57.7831,
-      "longitude": 14.1668
-    },
-    "endLocation": null,
-    "status": "active"
-  }
+    {
+        "id": 2,
+        "scooter_id": 1,
+        "user_id": 1,
+        "start_time": "2026-01-12T18:21:37.000Z",
+        "start_latitude": "57.863800",
+        "start_longitude": "14.128300",
+        "start_zone_type": "parking"
+    }
 ]
 ```
 
 #### HTTP Codes
 
 ```
-201: trip created successfully
-500: server error
+200: OK
+500: Server error
 ```
 
-#### PUT /api/v1/trips/{id}
+#### GET /api/v1/trips
 
-Ends a trip by ID.
+Returns all trips.
+
+#### Response
+
+```
+[
+    {
+        "id": 2,
+        "user_id": 1,
+        "scooter_id": 1,
+        "cost": "18.75",
+        "payment_status": "unpaid",
+        "start_latitude": "57.860800",
+        "start_longitude": "14.127500",
+        "start_zone_type": null,
+        "end_latitude": "57.861900",
+        "end_longitude": "14.128300",
+        "end_zone_type": null,
+        "start_time": "2025-01-11T14:05:00.000Z",
+        "end_time": "2025-01-11T14:18:00.000Z"
+    },
+    {
+        "id": 3,
+        "user_id": 1,
+        "scooter_id": 1,
+        "cost": "32.00",
+        "payment_status": "unpaid",
+        "start_latitude": "57.862300",
+        "start_longitude": "14.129200",
+        "start_zone_type": null,
+        "end_latitude": "57.863400",
+        "end_longitude": "14.130100",
+        "end_zone_type": null,
+        "start_time": "2025-01-12T19:40:00.000Z",
+        "end_time": "2025-01-12T20:05:00.000Z"
+    }
+]
+```
+
+#### HTTP Codes
+
+```
+200: OK
+500: Server error
+```
+
+#### GET /api/v1/trips/user/1
+
+Retrieves all trips for a specific user by their user ID.
+
+#### Response
+
+```
+[
+    {
+        "id": 2,
+        "user_id": 1,
+        "scooter_id": 1,
+        "cost": "18.75",
+        "payment_status": "unpaid",
+        "start_latitude": "57.860800",
+        "start_longitude": "14.127500",
+        "start_zone_type": null,
+        "end_latitude": "57.861900",
+        "end_longitude": "14.128300",
+        "end_zone_type": null,
+        "start_time": "2025-01-11T14:05:00.000Z",
+        "end_time": "2025-01-11T14:18:00.000Z"
+    },
+    {
+        "id": 3,
+        "user_id": 1,
+        "scooter_id": 1,
+        "cost": "32.00",
+        "payment_status": "unpaid",
+        "start_latitude": "57.862300",
+        "start_longitude": "14.129200",
+        "start_zone_type": null,
+        "end_latitude": "57.863400",
+        "end_longitude": "14.130100",
+        "end_zone_type": null,
+        "start_time": "2025-01-12T19:40:00.000Z",
+        "end_time": "2025-01-12T20:05:00.000Z"
+    }
+]
+```
+
+#### HTTP Codes
+
+```
+200: OK
+500: Server error
+```
+
+#### GET /api/v1/trips/{id}
+
+Example:
+GET /api/v1/trips/2
+
+Retrieves a trip by its trip ID.
+
+#### Response
+
+```
+[
+    {
+        "id": 2,
+        "user_id": 1,
+        "scooter_id": 1,
+        "cost": "18.75",
+        "payment_status": "unpaid",
+        "start_latitude": "57.860800",
+        "start_longitude": "14.127500",
+        "start_zone_type": null,
+        "end_latitude": "57.861900",
+        "end_longitude": "14.128300",
+        "end_zone_type": null,
+        "start_time": "2025-01-11T14:05:00.000Z",
+        "end_time": "2025-01-11T14:18:00.000Z"
+    }
+]
+```
+
+#### HTTP Codes
+
+```
+200: OK
+500: Server error
+```
+
+#### GET /api/v1/prices/{cityId}
+
+Retrieves the prices for a specific city.
 
 Example:
 
-PUT /api/v1/trips/5
+GET /api/v1/prices/1
+
+#### Response
+
+```
+{
+    "id": 1,
+    "city_id": 1,
+    "start_fee": "15.00",
+    "minute_fee": "2.60",
+    "parking_fee": "75.00",
+    "discount_multiplier": "0.5"
+}
+```
+
+#### HTTP codes
+
+```
+200: OK
+404: Not found
+500: Server error
+```
+
+#### POST /api/v1/prices
+
+Creates price settings for a city.
 
 #### Request
 
 ```
 {
-  "userId": 1,
-  "bikeId": 2,
-  "location": {
-    "latitude": 57.7835,
-    "longitude": 14.167
-  }
+    "cityId": 1,
+    "startFee": 10,
+    "minuteFee": 2,
+    "parkingFee": 5,
+    "discountMultiplier": 0.9
 }
 ```
-
-#### Response
-
-```
-[
-  {
-    "id": 5,
-    "userId": 1,
-    "bikeId": 2,
-    "startTime": "2025-12-19T10:15:30.000Z",
-    "endTime": "2025-12-19T10:45:00.000Z",
-    "startLocation": {
-      "latitude": 57.7831,
-      "longitude": 14.1668
-    },
-    "endLocation": {
-      "latitude": 57.7835,
-      "longitude": 14.167
-    },
-    "status": "completed"
-  }
-]
-```
-
-#### HTTP Codes
-
-```
-200: trip ended successfully
-404: trip not found
-500: server error
-```
-
-#### DELETE /api/v1/trips/{id}
-
-Deletes a trip by ID.
-
-Example:
-
-DELETE /api/v1/trips/5
-
-#### Response
-
-```
-204: No Content
-```
-
-#### HTTP Codes
-
-```
-204: trip deleted successfully
-404: trip not found
-500: server error
-```
-
-#### GET /api/v1/trips/user/{id}
-
-Fetches all trips for a specific user.
-
-Example:
-
-GET /api/v1/trips/user/1
-
-#### Response
-
-```
-[
-  {
-    "id": 5,
-    "userId": 1,
-    "bikeId": 2,
-    "startTime": "2025-12-19T10:15:30.000Z",
-    "endTime": "2025-12-19T10:45:00.000Z",
-    "startLocation": {
-      "latitude": 57.7831,
-      "longitude": 14.1668
-    },
-    "endLocation": {
-      "latitude": 57.7835,
-      "longitude": 14.167
-    },
-    "status": "completed"
-  }
-]
-```
-
-#### HTTP Codes
-
-```
-200: list of trips
-500: server error
-```
-
-#### GET /api/v1/trips/{id}
-
-Fetches a trip by its ID.
-
-Example:
-
-GET /api/v1/trips/5
 
 #### Response
 
 ```
 {
-  "id": 5,
-  "userId": 1,
-  "bikeId": 2,
-  "startTime": "2025-12-19T10:15:30.000Z",
-  "endTime": "2025-12-19T10:45:00.000Z",
-  "startLocation": {
-    "latitude": 57.7831,
-    "longitude": 14.1668
-  },
-  "endLocation": {
-    "latitude": 57.7835,
-    "longitude": 14.167
-  },
-  "status": "completed"
+    "result": "success"
 }
 ```
 
 #### HTTP Codes
 
 ```
-200: trip found
-500: server error
+201: Created
+500: Server error
+```
+
+#### PUT /api/v1/prices/{cityId}
+
+Updates the price settings for a specific city.
+
+Example:
+
+PUT /api/v1/prices/1
+
+#### Request
+
+```
+{
+    "start_fee": 15,
+    "minute_fee": 3,
+    "parking_fee": 7,
+    "discount_multiplier": 0.85
+}
+```
+
+#### Response
+
+```
+{
+    "ok": true
+}
+```
+
+#### HTTP Codes
+
+```
+200: OK
+404: Not found
+500: Server error
+```
+
+#### GET /api/v1/wallets/user/{id}
+
+Returns balance for a specific user.
+
+Example:
+
+GET /api/v1/wallets/user/2
+
+#### Response
+
+```
+{
+    "id": 2,
+    "user_id": 2,
+    "balance": "57.00"
+}
+```
+
+#### HTTP Codes
+
+```
+200: OK
+500: Server error
 ```
 
 ### Status codes för bikes:
