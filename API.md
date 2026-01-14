@@ -67,6 +67,7 @@ Frontend (web & mobile) sends requests to the API, the backend handles the logic
    - [POST /api/v1/auth/login](#post-apiv1authlogin)
 7. [Payments](#payments)
    - [POST /api/v1/payment/create-intent](#post-apiv1paymentcreate-intent)
+   - [POST /api/v1/payment/payment-success](#post-apiv1paymentpayment-success)
    - [GET /api/v1/payments/user/{id}](#get-apiv1paymentsuserid)
 8. [Trips](#trips)
    - [POST /api/v1/trips/start](#post-apiv1tripsstart)
