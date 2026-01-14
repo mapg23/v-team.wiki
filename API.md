@@ -124,28 +124,36 @@ Creates a new user in the system.
 
 #### GET /api/v1/users
 
-Admin only – Get all users in the database.
+Gets all users in the database, with pagination.
+
+Example:
+
+```
+GET /api/v1/users?page=1&limit=50
+
+```
 
 #### Response
 
 ```
-[
+{
+  "page": 1,
+  "limit": 50,
+  "total": 123,
+  "users": [
     {
-        "id": 1,
-        "username": "alice",
-        "email": "alice@example.com"
+      "id": 1,
+      "username": "alice",
+      "email": "alice@example.com"
     },
     {
-        "id": 2,
-        "username": "bob",
-        "email": "bob@example.com"
-    },
-    {
-        "id": 3,
-        "username": "charlie",
-        "email": "charlie@example.com"
+      "id": 2,
+      "username": "bob",
+      "email": "bob@example.com"
     }
-]
+  ]
+}
+
 ```
 
 #### HTTP Codes
@@ -292,7 +300,7 @@ This resource manages cities in the system, including creating, reading, updatin
 
 #### POST /api/v1/cities
 
-Admin only – Creates a new city.
+Creates a new city.
 
 #### Request
 
@@ -397,7 +405,7 @@ GET /api/v1/cities/1
 
 #### DELETE /api/v1/cities/{id}
 
-Admin only – Deletes a city by ID.
+Deletes a city by ID.
 
 Example:
 
@@ -421,50 +429,44 @@ DELETE /api/v1/cities/4
 
 #### GET /api/v1/cities/{id}/bikes
 
-Get all bikes in a city.
+Get all bikes in a city with pagination.
 
 Example:
 
-GET /api/v1/cities/3/bikes
+GET /api/v1/cities/3/bikes?page=1&limit=2
 
 #### Response
 
 ```
-[
-    {
-        "id": 1,
-        "status": 10,
-        "battery": 80,
-        "latitude": "57.783100",
-        "longitude": "14.166800",
-        "occupied": 0,
-        "city_id": 3,
-        "current_zone_type": null,
-        "current_zone_id": null
-    },
-    {
-        "id": 2,
-        "status": 10,
-        "battery": 50,
-        "latitude": "57.782100",
-        "longitude": "14.164900",
-        "occupied": 0,
-        "city_id": 3,
-        "current_zone_type": "charging",
-        "current_zone_id": 1
-    },
-    {
-        "id": 3,
-        "status": 10,
-        "battery": 70,
-        "latitude": "57.783100",
-        "longitude": "14.166800",
-        "occupied": 0,
-        "city_id": 3,
-        "current_zone_type": "parking",
-        "current_zone_id": 2
-    }
-]
+{
+    "page": 1,
+    "limit": 2,
+    "total": 6,
+    "bikes": [
+        {
+            "id": 5,
+            "status": 10,
+            "battery": 55,
+            "latitude": "57.783100",
+            "longitude": "14.166800",
+            "occupied": 0,
+            "city_id": 3,
+            "current_zone_type": null,
+            "current_zone_id": null
+        },
+        {
+            "id": 6,
+            "status": 10,
+            "battery": 49,
+            "latitude": "57.782100",
+            "longitude": "14.164900",
+            "occupied": 0,
+            "city_id": 3,
+            "current_zone_type": null,
+            "current_zone_id": null
+        }
+    ]
+}
 ```
 
 #### HTTP Codes
@@ -593,7 +595,7 @@ This resource manages bikes in the system, including creating, reading, updating
 
 #### POST /api/v1/bikes
 
-Admin only – Creates a new bike.
+Creates a new bike.
 
 #### Request
 
@@ -639,46 +641,55 @@ The fields currentZoneType and currentZoneId are optional. They are null when no
 
 #### GET /api/v1/bikes
 
-Gets all bikes.
+Gets all bikes with pagination.
+
+Example:
+
+GET /api/v1/bikes?page=1&limit=3
 
 #### Response
 
 ```
-[
-    {
-        "id": 1,
-        "status": 10,
-        "battery": 88,
-        "latitude": "57.863800",
-        "longitude": "14.128300",
-        "occupied": 0,
-        "city_id": 1,
-        "current_zone_type": null,
-        "current_zone_id": null
-    },
-    {
-        "id": 3,
-        "status": 10,
-        "battery": 92,
-        "latitude": "57.916500",
-        "longitude": "14.053400",
-        "occupied": 0,
-        "city_id": 2,
-        "current_zone_type": "parking",
-        "current_zone_id": 2
-    },
-    {
-        "id": 5,
-        "status": 10,
-        "battery": 55,
-        "latitude": "57.783100",
-        "longitude": "14.166800",
-        "occupied": 0,
-        "city_id": 3,
-        "current_zone_type": "charging",
-        "current_zone_id": 1
-    }
-]
+{
+    "page": 1,
+    "limit": 3,
+    "total": 6,
+    "bikes": [
+        {
+            "id": 1,
+            "status": 10,
+            "battery": 100,
+            "latitude": "57.862500",
+            "longitude": "14.127750",
+            "occupied": 0,
+            "city_id": 1,
+            "current_zone_type": "parking",
+            "current_zone_id": 1
+        },
+        {
+            "id": 2,
+            "status": 10,
+            "battery": 100,
+            "latitude": "57.863500",
+            "longitude": "14.129200",
+            "occupied": 0,
+            "city_id": 1,
+            "current_zone_type": "charging",
+            "current_zone_id": 1
+        },
+        {
+            "id": 3,
+            "status": 10,
+            "battery": 92,
+            "latitude": "57.916500",
+            "longitude": "14.053400",
+            "occupied": 0,
+            "city_id": 2,
+            "current_zone_type": null,
+            "current_zone_id": null
+        }
+    ]
+}
 ```
 
 #### HTTP Codes
@@ -847,7 +858,7 @@ This resource handles all station-related operations such as creating, listing, 
 
 #### POST /api/v1/stations
 
-Admin only – Creates a new station.
+Creates a new station.
 
 Example:
 
@@ -970,7 +981,7 @@ GET /api/v1/stations/5
 
 #### PUT /api/v1/stations/{id}
 
-Admin only – Updates a station by its ID.
+Updates a station by its ID.
 
 Example:
 
@@ -1012,7 +1023,7 @@ PUT /api/v1/stations/5
 
 #### DELETE /api/v1/stations/{id}
 
-Admin only – Deletes a station by its ID.
+Deletes a station by its ID.
 
 Example:
 
@@ -1100,7 +1111,7 @@ This resource manages parking zones within cities, including creating, listing, 
 
 #### POST /api/v1/parkings
 
-Admin only – Creates a new parking zone.
+Creates a new parking zone.
 
 #### Request
 
