@@ -1436,6 +1436,43 @@ amount – Payment amount in öre (e.g., 1000 = 10.00 SEK)
 500: Server error
 ```
 
+
+#### POST /api/v1/payment/payment-success
+
+*** Only to use in development ***
+Validates outcome of payment intent and adds payment to users wallet.
+
+#### Request
+
+```
+{
+    "userId": 1
+    "intentId": "pi_3SovaqEthuRq4UFn0njOJt4B_secret_YmorXuw7xjQlpH70wiuEn169c"
+    "status": "succeeded",
+}
+
+```
+
+id – ID of the user making the payment
+
+amount – Payment amount in öre (e.g., 1000 = 10.00 SEK)
+
+#### Response
+
+```
+{ 
+    added: 250.00, 
+    balance: 255.00
+}
+```
+
+#### HTTP Codes
+
+```
+200: OK
+500: Server error
+```
+
 #### GET /api/v1/payments/user/{id}
 
 Example:
