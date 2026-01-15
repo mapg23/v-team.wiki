@@ -29,6 +29,7 @@ Frontend (web & mobile) sends requests to the API, the backend handles the logic
 
    - [POST /api/v1/users](#post-apiv1users)
    - [GET /api/v1/users](#get-apiv1users)
+   - [GET /api/v1/users/count](#get-apiv1userscount)
    - [GET /api/v1/users/{id}](#get-apiv1usersid)
    - [PUT /api/v1/users/{id}](#put-apiv1usersid)
    - [PATCH /api/v1/users/{id}](#patch-apiv1usersid)
@@ -44,6 +45,7 @@ Frontend (web & mobile) sends requests to the API, the backend handles the logic
 3. [Bikes](#bikes)
    - [GET /api/v1/bikes](#get-apiv1bikes)
    - [GET /api/v1/bikes/{id}](#get-apiv1bikesid)
+   - [GET /api/v1/bikes/count](#get-apiv1bikescount)
    - [POST /api/v1/bikes](#post-apiv1bikes)
    - [PUT /api/v1/bikes/{id}](#put-apiv1bikesid)
    - [PUT /api/v1/bikes/{id}/move](#put-apiv1bikesidmove)
@@ -134,6 +136,11 @@ GET /api/v1/users?page=1&limit=50
 
 ```
 
+**Query parameters:**
+
+- `page` (optional, default 1)
+- `limit` (optional, default 50)
+
 #### Response
 
 ```
@@ -162,6 +169,25 @@ GET /api/v1/users?page=1&limit=50
 ```
 200: OK
 400: Invalid email format
+500: Server error
+```
+
+#### GET /api/v1/users/count
+
+Gets the number of users in the database.
+
+#### Response
+
+```
+{
+    "total": 100
+}
+```
+
+#### HTTP Codes
+
+```
+200: OK
 500: Server error
 ```
 
@@ -648,6 +674,11 @@ Example:
 
 GET /api/v1/bikes?page=1&limit=3
 
+**Query parameters:**
+
+- `page` (optional, default 1)
+- `limit` (optional, default 50)
+
 #### Response
 
 ```
@@ -690,6 +721,25 @@ GET /api/v1/bikes?page=1&limit=3
             "current_zone_id": null
         }
     ]
+}
+```
+
+#### HTTP Codes
+
+```
+200: OK
+500: Server error
+```
+
+#### GET /api/v1/bikes/count
+
+Gets the number of bikes in the database.
+
+#### Response
+
+```
+{
+    "total": 100
 }
 ```
 
@@ -1437,10 +1487,9 @@ amount – Payment amount in öre (e.g., 1000 = 10.00 SEK)
 500: Server error
 ```
 
-
 #### POST /api/v1/payment/payment-success
 
-*** Only to use in development ***
+**_ Only to use in development _**
 Validates outcome of payment intent and adds payment to users wallet.
 
 #### Request
@@ -1461,8 +1510,8 @@ amount – Payment amount in öre (e.g., 1000 = 10.00 SEK)
 #### Response
 
 ```
-{ 
-    added: 250.00, 
+{
+    added: 250.00,
     balance: 255.00
 }
 ```
